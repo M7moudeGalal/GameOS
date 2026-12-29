@@ -1,0 +1,247 @@
+/*
+ * From Uiverse.io by gamerx151 - https://uiverse.io/gamerx151/afraid-squid-26
+ * MIT License, Copyright (c) Tsiangana (Tsiangana Zau), gamerx151
+ *
+ * Adapted & scoped for GameOS with exact symmetric polar coordinates so buttons
+ * never overlap, clip, or collapse mid-hover.
+ */
+
+.radial-hub-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  user-select: none;
+  overflow: hidden;
+}
+
+.radial-hub-wrapper {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Center Core Orb */
+.radial-hub-container {
+  position: relative;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background: linear-gradient(138deg, rgb(8, 12, 22) 15%, rgb(12, 52, 78) 85%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  opacity: 0.72;
+  transform: scale(0.92);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.5),
+    0 0 0 1.5px rgba(99, 102, 241, 0.6),
+    0 0 12px rgba(34, 211, 238, 0.25);
+  transition: background 0.45s ease, opacity 0.22s ease, transform 0.22s ease, box-shadow 0.3s ease;
+}
+
+.radial-hub-wrapper.radial-hub-open .radial-hub-container {
+  background: #ffffff;
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: 0 8px 22px rgba(99, 102, 241, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.radial-hub-wrapper.radial-hub-dragging .radial-hub-container {
+  cursor: grabbing;
+  background: linear-gradient(138deg, rgb(15, 23, 42) 10%, rgb(6, 78, 110) 90%);
+  opacity: 0.95;
+  transform: scale(1.04);
+  box-shadow: 0 10px 24px rgba(34, 211, 238, 0.45), 0 0 0 2px rgba(34, 211, 238, 0.65);
+}
+
+.radial-hub-core {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  fill: #ffffff;
+  color: #ffffff;
+  pointer-events: none;
+  transition: fill 0.35s ease, color 0.35s ease;
+}
+
+.radial-hub-wrapper.radial-hub-open:not(.radial-hub-dragging) .radial-hub-core {
+  fill: #000000;
+  color: #000000;
+}
+
+/* Circular backdrop halo when open */
+.radial-hub-hit-zone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 162px;
+  height: 162px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%) scale(0.35);
+  background: radial-gradient(circle, rgba(11, 15, 25, 0.42) 0%, rgba(11, 15, 25, 0.14) 68%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.radial-hub-wrapper.radial-hub-open:not(.radial-hub-dragging) .radial-hub-hit-zone {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* 8 Exact Polar Radial Petal Buttons (Radius = 56px, 45° spacing) */
+.radial-hub-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  fill: #001722;
+  color: #001722;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 4;
+  transform: translate(-50%, -50%) scale(0.4);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease,
+    visibility 0.22s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    fill 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.radial-hub-wrapper.radial-hub-open:not(.radial-hub-dragging) .radial-hub-item {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Top (-90°): Resume Running Game */
+.radial-hub-wrapper.radial-hub-open:not(.radial-hub-dragging) .radial-hub-item-top {
+  transform: translate(calc(-50% + 0px), calc(-50% - 56px)) scale(1);
+}
+.radial-hub-item-top:hover {
+  background: #4f46e5;
+  color: #ffffff;
+  fill: #ffffff;
+  transform: translate(calc(-50% + 0px), calc(-50% - 56px)) scale(1.14) !important;
+}
+
+/* Top-Right (-45°): Play / Pause Music */
+.radial-hub-wrapper.radial-hub-open:not(.radial-hub-dragging) .radial-hub-item-tr {
+  transform: translate(calc(-50% + 40px), calc(-50% - 40px)) scale(1);
+}
+.radial-hub-item-tr:hover {
+  background: #0ea5e9;
+  color: #ffffff;
+  fill: #ffffff;
+  transform: translate(calc(-50% + 40px), calc(-50% - 40px)) scale(1.14) !important;
+}
+
+/* Right (0°): Spotify Desktop */
+.radial-hub-wrapper.radial-hub-open:not(.radial-hub-dragging) .radial-hub-item-right {
+  transform: translate(calc(-50% + 56px), calc(-50% + 0px)) scale(1);
+}
+.radial-hub-item-right:hover {
+  background: #1db954;
+  color: #000000;
+  fill: #000000;
+  transform: translate(calc(-50% + 56px), calc(-50% + 0px)) scale(1.14) !important;
+}
+
+/* Bottom-Right (+45°): Next Track */
+.radial-hub-wrapper.radial-hub-open:not(.radial-hub-dragging) .radial-hub-item-br {
+  transform: translate(calc(-50% + 40px), calc(-50% + 40px)) scale(1);
+}
+.radial-hub-item-br:hover {
+  background: #0f172a;
+  color: #ffffff;
+  fill: #ffffff;
+  transform: translate(calc(-50% + 40px), calc(-50% + 40px)) scale(1.14) !important;
+}
+
+/* Bottom (+90°): GameOS Library */
+.radial-hub-wrapper.radial-hub-open:not(.radial-hub-dragging) .radial-hub-item-bottom {
+  transform: translate(calc(-50% + 0px), calc(-50% + 56px)) scale(1);
+}
+.radial-hub-item-bottom:hover {
+  background: #0284c7;
+  color: #ffffff;
+  fill: #ffffff;
+  transform: translate(calc(-50% + 0px), calc(-50% + 56px)) scale(1.14) !important;
+}
+
+/* Bottom-Left (+135°): Previous Track */
+.radial-hub-wrapper.radial-hub-open:not(.radial-hub-dragging) .radial-hub-item-bl {
+  transform: translate(calc(-50% - 40px), calc(-50% + 40px)) scale(1);
+}
+.radial-hub-item-bl:hover {
+  background: #0f172a;
+  color: #ffffff;
+  fill: #ffffff;
+  transform: translate(calc(-50% - 40px), calc(-50% + 40px)) scale(1.14) !important;
+}
+
+/* Left (180°): Discord */
+.radial-hub-wrapper.radial-hub-open:not(.radial-hub-dragging) .radial-hub-item-left {
+  transform: translate(calc(-50% - 56px), calc(-50% + 0px)) scale(1);
+}
+.radial-hub-item-left:hover {
+  background: #5865f2;
+  color: #ffffff;
+  fill: #ffffff;
+  transform: translate(calc(-50% - 56px), calc(-50% + 0px)) scale(1.14) !important;
+}
+
+/* Top-Left (-135°): YT Music */
+.radial-hub-wrapper.radial-hub-open:not(.radial-hub-dragging) .radial-hub-item-tl {
+  transform: translate(calc(-50% - 40px), calc(-50% - 40px)) scale(1);
+}
+.radial-hub-item-tl:hover {
+  background: #ff0033;
+  color: #ffffff;
+  fill: #ffffff;
+  transform: translate(calc(-50% - 40px), calc(-50% - 40px)) scale(1.14) !important;
+}
+
+/* Crisp bottom action caption */
+.radial-hub-caption {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(9, 13, 22, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #f8fafc;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}

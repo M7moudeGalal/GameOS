@@ -1,0 +1,98 @@
+{
+  "name": "game-mod-launcher",
+  "productName": "GameOS Launcher",
+  "version": "1.0.0",
+  "description": "Local Desktop Game Launcher, Playtime Tracker & Competitive Ranks Platform powered by Electron and SQLite",
+  "main": "dist-electron/main.js",
+  "author": "Mahmoud Mohammed Galal",
+  "license": "MIT",
+  "homepage": "https://github.com/M7moudeGalal/GameOS",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/M7moudeGalal/GameOS.git"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.cjs",
+    "dev:vite": "vite",
+    "dev:electron": "npm run build:electron && node scripts/dev-electron.cjs",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:renderer": "tsc -b && vite build",
+    "build": "npm run build:renderer && npm run build:electron",
+    "dist": "npm run build && electron-builder --win",
+    "dist:dir": "npm run build && electron-builder --win --dir",
+    "test": "vitest run",
+    "typecheck": "tsc -b && tsc -p tsconfig.electron.json --noEmit"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/sql.js": "^1.4.9",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "github:castlabs/electron-releases#v34.5.8+wvcus",
+    "electron-builder": "^25.1.8",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.gameos.launcher",
+    "productName": "GameOS Launcher",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json",
+      "node_modules/sql.js/dist/sql-wasm.wasm"
+    ],
+    "asarUnpack": [
+      "node_modules/sql.js/dist/sql-wasm.wasm"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "GameOS-Setup-${version}.exe",
+      "shortcutName": "GameOS Launcher",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "GameOS-Portable-${version}.exe"
+    }
+  }
+}
